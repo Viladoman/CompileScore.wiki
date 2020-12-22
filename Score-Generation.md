@@ -4,13 +4,9 @@ The main idea is to get the C++ compiler to output a trace for what happened dur
 
 The data extraction is an independent process in order to allow things like building the score file on a build server and consume it remotely. This can be useful in big codebases where we want the production floor to just use the reports from last night inside VS without having to profile locally.
 
-There are mainly two phases: 
- - [Recording](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#recording)
- - [Generation](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#generation)
-
 ![pipeline flow](https://github.com/Viladoman/CompileScore/wiki/data/Dataextraction.png?raw=true)
 
-## Recording
+## Record
 
 The recording phase will be watching what gets compiled. 
 

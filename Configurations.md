@@ -1,3 +1,1 @@
-# Configurations
-
 PLACEHOLDER

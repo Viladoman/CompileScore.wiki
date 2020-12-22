@@ -1,10 +1,14 @@
 # Score Generation
 
-**WORK IN PROGRESS**
+The main idea is to get the C++ compiler to output a trace for what happened during the build. We can then aggregate all that data using the Data Extractor in this repository, and consume it with the VS plugin or the standalone app. 
 
-The score generation consists of 2 phases: 
- - Recording
- - Generation
+The data extraction is an independent process in order to allow things like building the score file on a build server and consume it remotely. This can be useful in big codebases where we want the production floor to just use the reports from last night inside VS without having to profile locally.
+
+There are mainly two phases: 
+ - [Recording](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#recording)
+ - [Generation](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#generation)
+
+![pipeline flow](https://github.com/Viladoman/CompileScore/wiki/data/Dataextraction.png?raw=true)
 
 ## Recording
 

@@ -4,52 +4,73 @@ The data extraction is an independent process in order to allow things like buil
 
 ![pipeline flow](https://github.com/Viladoman/CompileScore/wiki/data/Dataextraction.png?raw=true)
 
-## Record
+To manually compute the scores, execute the following steps: 
+- **Start** the data extractor
+- Build your project as usual
+- **Stop** the data extractor. This process also reads, aggregates and generates the **Score** files.
+- Consume the **Score** files with the Visual Studio extension or the Standalone App
 
-The recording phase will be watching what gets compiled. 
+The Data Extractor can be found in the [Releases page](https://github.com/Viladoman/CompileScore/releases/latest) or it can be build using the Visual Studio solution located at [DataExtractor/Cpp/ScoreDataExtractor.sln](https://github.com/Viladoman/CompileScore/tree/master/DataExtractor/Cpp). 
+This program contains the generators for both pipelines (Clang and MSVC). 
 
-### Clang
+## MSVC 
 
-Compile Score is using the compiler option ```-ftime-trace``` available on Clang 9 (or newer). This outputs a detailed report for each translation unit executed by the compiler.
+For the Microsoft compiler we are using [C++ Build Insights SDK](https://docs.microsoft.com/cpp/build-insights/get-started-with-cpp-build-insights).
+In a nutshell, the C++ Build Insights will listen to the OS events emitted by the compiler and keep track of them. 
 
-### MSVC
+Simple console command example:
 
-For the Microsoft compiler we are using [C++ Build Insights SDK](https://docs.microsoft.com/cpp/build-insights/get-started-with-cpp-build-insights) and [vcperf](https://github.com/microsoft/vcperf). VCPerf has been added as a submodule in this repository. 
-
-The steps to generate the ETL build trace:
 - Open an elevated command-line prompt.
-- Run the following command: ```vcperf /start SessionName``` (Add ```/level3``` to gather template instance data).
-- Build your C++ project from anywhere, even from within Visual Studio (vcperf collects events system-wide).
-- Run the following command: ```vcperf /stopnoanalyze SessionName buildTraceFile.etl```
+- Start Recording: ```ScoreDataExtractor.exe -msvc -start``` (Add ```-d <DetailNumber>``` to enable more in depth captures).
+- Build your C++ project.
+- Stop Recording: ```ScoreDataExtractor.exe -msvc -stop -o ./OutputFile.scor``` (Add more [flags](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#data-extractor-options) for custom generation)
 
-> :warning: **If you are doing incremental builds**: *vcperf* only tracks what is being compiled in the current session. This means that incremental builds will only display the data from the last build, not the overall project data. 
+## Clang 
 
-## Generation
+Compile Score is using the compiler option ```-ftime-trace``` available on Clang 9 (or newer). This outputs a detailed report for each translation unit executed by the compiler. Out recording process will generate a file at the root of the provided artifacts folder with the current timestamp in order to know which trace files have been generated inside the folder during the recording session. 
 
-This process reads, aggregates and generates the **Score** file.
+Simple console command example:
 
-The Data Extractor can be build using the Visual Studio solution located at [DataExtractor/Cpp/ScoreDataExtractor.sln](https://github.com/Viladoman/CompileScore/tree/master/DataExtractor/Cpp). This solution contains the generators for both pipelines (Clang and MSVC). 
+- Open a console command-line prompt. 
+- Start Recording: ```ScoreDataExtractor.exe -clang -start -i ./FolderPathToClangTraces```
+- Build your C++ project.
+- Stop Recording:  ```ScoreDataExtractor.exe -clang -stop -i ./FolderPathToClangTraces -o ./OutputFile.scor``` 
 
-### Clang
+### Cancel a recording in progress
 
-The following command will parse all the directories recursively, and process all clang trace files. 
-```
-ScoreDataExtractor.exe -clang -i TempFolderWithObj/ -o compileData.scor
-```
+If we started a build data capture but we are no longer interested in the capture and we don't want to waste resources processing the result, we can just cancel the recording with: ```ScoreDataExtractor.exe -msvc -cancel``` (for MSVC) or ```ScoreDataExtractor.exe -clang -cancel -i ./FolderPathToClangTraces``` (for Clang)
 
-### MSVC
+### Working with Compiler Trace Logs
 
-The following command will extract and pack the build data from the *.etl* trace file generated.
-```
-ScoreDataExtractor.exe -msvc -i buildTraceFile.etl -o compileData.scor
-```
+If we want to build only once per configuration and generate different reports later. We can just tell the stop command to generate a compiler trace instead of the final score file. Useful when we want to generate several .scor with different levels of details and store them remotely on a server, so by default we fetch a small report but we also have the full detailed one available. 
+
+In order to do that the output parameter when stopping the recording session needs to be **.etl/.ctl** instead of **.scor**;
+- **MSVC**: ```ScoreDataExtractor.exe -msvc -stop -o ./TraceFile.etl```
+- **Clang**: ```ScoreDataExtractor.exe -clang -stop -i ./FolderPathToClangTraces -o ./TraceFile.ctl``` 
+
+Then, when a **.etl/.ctl** wants to be processed: 
+- **MSVC**: ```ScoreDataExtractor.exe -msvc -extract -i ./TraceFile.etl -o ./OutputFile.scor```
+- **Clang**: ```ScoreDataExtractor.exe -clang -extract -i ./TraceFile.ctl -o ./OutputFile.scor``` 
+
+**IMPORTANT:** The **.etl** file contains all the data inside the file. Which means that it can be moved around without any issues. On the other hand, the **.ctl** file it is just a list of *.json* files that got modified within the recording session (basically a list of paths), meaning that if those artifacts move or are removed, the data is lost. 
+
+### Process whole Directory
+
+Because Clang works with files generated in the filesystem. We can also, only with Clang data, to just parse a full directory after compilation for all the possible *.json* traces.
+
+```ScoreDataExtractor.exe -clang -extract -i ./FolderPathToClangTraces -o ./OutputFile.scor```
 
 ## Data Extractor Options
 
 | Executable Flag           | Arguments and description                                                             | Mandatory |
 |---------------------------|---------------------------------------------------------------------------------------|-----------|
 | `-clang` or `-msvc`       | Sets the system to use the Clang (.json traces) or MSVC (.etl traces) importer        | Yes       |
-| `-input` (`-i`)           | `Path to Input File`                                                                  | Yes       |
+| `-start`, `-stop`, `-cancel` or `-extract` | Execution command that will be performed                             | No        |
+|                           | **start**  : Starts a recording session                                               |           |
+|                           | **stop**   : Stops a recording session and generates an output file                   |           |
+|                           | **cancel** : Cancels a recording session                                              |           |
+|                           | **extract**: Generates a Score file from a compiler trace log (**default**)           |           |
+| `-input` (`-i`)           | `Path to Input File`                                                                  | Yes (Clang) No (MSVC)|
 |                           | The path to the input folder to parse for -ftime-trace data or .etl file              |           |
 | `-output` (`-o`)          | `Output file` (**compileData.scor by default**)                                       | No        |
 |                           | The output file full path for the results                                             |           |
@@ -66,7 +87,7 @@ ScoreDataExtractor.exe -msvc -i buildTraceFile.etl -o compileData.scor
 |                           | Sets the verbosity level:                                                             |           |
 |                           | 0 : Silent                                                                            |           |
 |                           | 1 : Progress (**default**)                                                            |           |
-|                           | 2 - Full"                                                                             |           |
+|                           | 2 : Full                                                                              |           |
 
 Detail level table: 
 

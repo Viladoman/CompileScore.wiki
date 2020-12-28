@@ -91,7 +91,7 @@ Because Clang works with files generated in the filesystem. We can also, only wi
 |                           | 1 : Progress (**default**)                                                            |           |
 |                           | 2 : Full                                                                              |           |
 
-Detail level table: 
+### Detail level table
 
 | # | Desc     | General | Include | Parse | Instantiate | Code Generation |
 |---|----------|---------|---------|-------|-------------|-----------------|

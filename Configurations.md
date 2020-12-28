@@ -1,1 +1,55 @@
-PLACEHOLDER
+This is the help section to setup the Extension options.
+
+Because each solution might need different extra parameters and different needs, this solution specific options are stored in a file called *CompileScoreSettings.json* next to the solution file.
+
+The options page can be opened from the **Extensions/Compile Score/Options** tab. 
+
+![Extensions](https://github.com/Viladoman/CompileScore/wiki/data/OptionsCommand.png)
+
+## Fields
+
+Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
+
+Remember to use the **Save** button to apply your changes. 
+
+### General
+
+| Property             | Description                                                                                 | Macros |
+|----------------------|---------------------------------------------------------------------------------------------|--------|
+| Score File Location  | File Path to the displayed Score File by default. Opened on startup and updated if changed.  | Yes |
+
+When a profile generation is triggered manually and it is generated in a different path, the tool window will show the newly generated data. The button in the lower-left corner of the main Compile Score tool window or the command under **Extensions/Compile Score/Load Default Score** will restore the startup behavior loading again the base score file.
+
+### Generator
+
+When the generator is triggered it will execute a full [Score Generation]. Please check the page for a deeper understanding on what this section configures. 
+
+| Property          | Description                                                                                        | Macros |
+|-------------------|----------------------------------------------------------------------------------------------------|--------|
+| Compiler          | Select the Compiler used for building. Which will define the type of recorder used when profiling. | No     |
+| Output File       | The path where the **Score files** will be generated. **IMPORTANT:** This filename needs a **.scor** extension. | Yes    |
+| Overview Detail   | The level of detail captured for the overview aggregated data. [Details Chart](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#detail-level-table) | No|
+| Timeline Detail   | The level of detail captured for the timeline flame graphs. [Details Chart](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#detail-level-table) | No|
+| Timeline Packing  | How many timelines will be packed inside the same file. If `0`, no timelines will be exported.     | No     |
+| Clang Traces Path | **(Clang Only)** The path to the folder where the *.json* traces from `-ftime-trace`.              | Yes    |
+
+### Macros
+
+| Name                     | Description                                                       |
+|--------------------------|-------------------------------------------------------------------|
+| SolutionDir              | Opened folder path                                                | 
+| SolutionName             | Solution name (solution exists) or folder name (open folder mode) |
+| Configuration            | The name of the active configuration                              |
+| Platform                 | Target Platform name                                              |
+| Generator_OverviewDetail | Current Compile Score Generator Overview detail level             |
+| Generator_TimelineDetail | Current Compile Score Generator Timeline detail level             |
+
+## Examples
+
+### Responsive to Active Configuration
+
+-- TODO --
+
+### Offline processing
+
+-- TODO --

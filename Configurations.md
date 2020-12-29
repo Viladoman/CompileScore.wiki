@@ -48,7 +48,7 @@ When the generator is triggered it will execute a full [Score Generation]. Pleas
 
 ### One Solution, Multiple Reports
 
-| Property             | Value                                                                                 
+| Property             | Value                                                          
 |----------------------|---------------------------------------------------------------|
 | Score File Location  | `$(SolutionDir)CompileData\$(Configuration)\compileData.scor` |
 | Output File          | **same as Score File Location**                               | 
@@ -61,9 +61,19 @@ When generating new profiling data it will overwrite the default one updating it
 
 | Property             | Value                                                                                 
 |----------------------|--------------------------------------------------------|
-| Score File Location  | `<MyServerPath>\$(Configuration)\compileData.scor` |
+| Score File Location  | `<MyServerPath>\$(Configuration)\compileData.scor`     |
 | Output File          | `$(SolutionDir)CompileData\MyProfileName.scor`         | 
 
 For large codebases where doing a full project profiling would be time consuming. We can perform the profiling in a build server with any sort of automation, store the result in a remote location and the VS extension pull those by default on startup. This allows to be in sync with latest code build information without having to profile locally. In the [Score Generator Page](https://github.com/Viladoman/CompileScore/wiki/Score-Generation) there are more details on how to generate the *.scor files* from the command line. 
 
 With this setup, we can still profile locally and get the results as those will be generated in a local folder and shown on demand. 
+
+### CMake
+
+In a default Visual Studio CMake (Open Folder) setup the configuration should look similar to the following: 
+
+| Property             | Value                                                          
+|----------------------|------------------------------------------------------------------------|
+| Score File Location  | `$(SolutionDir)CompileData\$(Configuration)\compileData.scor`          |
+| Output File          | **same as Score File Location**                                        |
+| Clang Traces Path    | `$(SolutionDir)bin\$(Configuration)\CMakeFiles\<CMakeProjectName>.dir` |

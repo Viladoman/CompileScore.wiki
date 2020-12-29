@@ -46,10 +46,24 @@ When the generator is triggered it will execute a full [Score Generation]. Pleas
 
 ## Examples
 
-### Responsive to Active Configuration
+### One Solution, Multiple Reports
 
--- TODO --
+| Property             | Value                                                                                 
+|----------------------|---------------------------------------------------------------|
+| Score File Location  | `$(SolutionDir)CompileData\$(Configuration)\compileData.scor` |
+| Output File          | **same as Score File Location**                               | 
+
+This setup will dynamically change when the active configuration changes within Visual Studio or we select a different overview detail in the extension options page. 
+
+When generating new profiling data it will overwrite the default one updating it.
 
 ### Offline processing
 
--- TODO --
+| Property             | Value                                                                                 
+|----------------------|--------------------------------------------------------|
+| Score File Location  | `<MyServerPath>\$(Configuration)\compileData.scor` |
+| Output File          | `$(SolutionDir)CompileData\MyProfileName.scor`         | 
+
+For large codebases where doing a full project profiling would be time consuming. We can perform the profiling in a build server with any sort of automation, store the result in a remote location and the VS extension pull those by default on startup. This allows to be in sync with latest code build information without having to profile locally. In the [Score Generator Page](https://github.com/Viladoman/CompileScore/wiki/Score-Generation) there are more details on how to generate the *.scor files* from the command line. 
+
+With this setup, we can still profile locally and get the results as those will be generated in a local folder and shown on demand. 

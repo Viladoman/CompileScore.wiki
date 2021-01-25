@@ -20,7 +20,7 @@ In a nutshell, the C++ Build Insights will listen to the OS events emitted by th
 
 Simple console command example:
 
-- Open an elevated command-line prompt.
+- Open a command-line prompt.
 - Start Recording: ```ScoreDataExtractor.exe -msvc -start``` (Add ```-d <DetailNumber>``` to enable more in depth captures).
 - Build your C++ project.
 - Stop Recording: ```ScoreDataExtractor.exe -msvc -stop -o ./OutputFile.scor``` (Add more [flags](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#data-extractor-options) for custom generation)

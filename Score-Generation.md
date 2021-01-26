@@ -13,7 +13,9 @@ To manually compute the scores, execute the following steps:
 The Data Extractor can be found in the [Releases page](https://github.com/Viladoman/CompileScore/releases/latest) or it can be build using the Visual Studio solution located at [DataExtractor/Cpp/ScoreDataExtractor.sln](https://github.com/Viladoman/CompileScore/tree/master/DataExtractor/Cpp). 
 This program contains the generators for both pipelines (Clang and MSVC). 
 
-## MSVC 
+## Generation
+
+### MSVC 
 
 For the Microsoft compiler we are using [C++ Build Insights SDK](https://docs.microsoft.com/cpp/build-insights/get-started-with-cpp-build-insights).
 In a nutshell, the C++ Build Insights will listen to the OS events emitted by the compiler and keep track of them. 
@@ -25,7 +27,7 @@ Simple console command example:
 - Build your C++ project.
 - Stop Recording: ```ScoreDataExtractor.exe -msvc -stop -o ./OutputFile.scor``` (Add more [flags](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#data-extractor-options) for custom generation)
 
-## Clang 
+### Clang 
 
 Compile Score is using the compiler option ```-ftime-trace``` available on Clang 9 (or newer). This outputs a detailed report for each translation unit executed by the compiler. Out recording process will generate a file at the root of the provided artifacts folder with the current timestamp in order to know which trace files have been generated inside the folder during the recording session. 
 
@@ -36,11 +38,11 @@ Simple console command example:
 - Build your C++ project.
 - Stop Recording:  ```ScoreDataExtractor.exe -clang -stop -i ./FolderPathToClangTraces -o ./OutputFile.scor``` 
 
-### Cancel a recording in progress
+## Cancel a recording in progress
 
 If we started a build data capture but we are no longer interested in the capture and we don't want to waste resources processing the result, we can just cancel the recording with: ```ScoreDataExtractor.exe -msvc -cancel``` (for MSVC) or ```ScoreDataExtractor.exe -clang -cancel -i ./FolderPathToClangTraces``` (for Clang)
 
-### Working with Compiler Trace Logs
+## Working with Compiler Trace Logs
 
 If we want to build only once per configuration and generate different reports later. We can just tell the stop command to generate a compiler trace instead of the final score file. Useful when we want to generate several .scor with different levels of details and store them remotely on a server, so by default we fetch a small report but we also have the full detailed one available. 
 
@@ -56,7 +58,7 @@ Then, when a **.etl/.ctl** wants to be processed:
 
 **IMPORTANT:** The **.etl** file contains all the data inside the file. Which means that it can be moved around without any issues. On the other hand, the **.ctl** file it is just a list of *.json* files that got modified within the recording session (basically a list of paths), meaning that if those artifacts move or are removed, the data is lost. 
 
-### Process whole Directory
+## Process whole Directory
 
 Because Clang works with files generated in the filesystem. We can also, only with Clang data, to just parse a full directory after compilation for all the possible *.json* traces.
 

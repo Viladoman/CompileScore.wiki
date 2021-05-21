@@ -87,6 +87,7 @@ Because Clang works with files generated in the filesystem. We can also, only wi
 | `-notimeline` (`-nt`)     | No timeline files will be generated                                                   | No        |
 | `-timelinepack` (`-tp`)   | `Number`                                                                              | No        |
 |                           | The number of timelines packed in the same file (**100** by default)                  |           |
+| '-noincluders' ('-ni')    | No includers file will be generated                                                   | No        |
 | `-verbosity` (`-v`)       | `Level`                                                                               | No        |
 |                           | Sets the verbosity level:                                                             |           |
 |                           | 0 : Silent                                                                            |           |

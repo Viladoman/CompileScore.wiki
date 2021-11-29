@@ -29,7 +29,7 @@ Simple console command example:
 
 ### Clang 
 
-Compile Score is using the compiler option ```-ftime-trace``` available on Clang 9 (or newer). This outputs a detailed report for each translation unit executed by the compiler. Out recording process will generate a file at the root of the provided artifacts folder with the current timestamp in order to know which trace files have been generated inside the folder during the recording session. 
+Compile Score is using the compiler option ```-ftime-trace``` available on Clang 9 (or newer). This outputs a detailed report for each translation unit executed by the compiler. The recording process will generate a file at the root of the provided artifacts folder with the current timestamp in order to know which trace files have been generated inside the folder during the recording session. 
 
 Simple console command example:
 
@@ -87,7 +87,7 @@ Because Clang works with files generated in the filesystem. We can also, only wi
 | `-notimeline` (`-nt`)     | No timeline files will be generated                                                   | No        |
 | `-timelinepack` (`-tp`)   | `Number`                                                                              | No        |
 |                           | The number of timelines packed in the same file (**100** by default)                  |           |
-| '-noincluders' ('-ni')    | No includers file will be generated                                                   | No        |
+| `-noincluders` (`-ni`)    | No includers file will be generated                                                   | No        |
 | `-verbosity` (`-v`)       | `Level`                                                                               | No        |
 |                           | Sets the verbosity level:                                                             |           |
 |                           | 0 : Silent                                                                            |           |

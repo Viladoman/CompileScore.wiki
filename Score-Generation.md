@@ -17,7 +17,7 @@ This program contains the generators for both pipelines (Clang and MSVC).
 
 ### MSVC 
 
-For the Microsoft compiler we are using [C++ Build Insights SDK](https://docs.microsoft.com/cpp/build-insights/get-started-with-cpp-build-insights).
+For the Microsoft compiler we are using [C++ Build Insights SDK](https://docs.microsoft.com/cpp/build-insights/get-started-with-cpp-build-insights), available on MSVC 16.1 (or newer).
 In a nutshell, the C++ Build Insights will listen to the OS events emitted by the compiler and keep track of them. 
 
 Simple console command example:

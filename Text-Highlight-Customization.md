@@ -37,7 +37,7 @@ The mouse hover tooltip can be enabled or disabled and it will display the basic
 
 All includes are sorted by the attribute selected as *Severity Criteria* ( Max, Min, Avg, Count ). Then the system will assign each a severity level from 1 to 5. This can be configured in two different ways ( defined by *Normalized Severity* ):
 
-- Normalized Thresholds: Here the severities will be assigned by percentage in the sorted list. The percentages are defined in the *Thresholds Normalized* group. This means that the most expensive 20% of all the headers encounters will be considered of severity 5, the next 20% will be severity 4 and so on. By default this are set to equal buckets of 20% but it might be useful to have severity 5 only 5% to really highlight the most offenders as most of the low severity bucket slots are taken by includes of includes that are hidden to most developers. 
+- Normalized Thresholds: Here the severities will be assigned by percentage in the sorted list. The percentages are defined in the *Thresholds Normalized* group. This means that the most expensive 20% of all the headers encounters will be considered of severity 5, the next 20% will be severity 4 and so on. It might be useful to have severity 5 only 5% to really highlight the most offenders as most of the low severity bucket slots are taken by includes of includes that are hidden to most developers. 
 
 - Absolute Threshold: In the option the severity is assigned in isolation based on a value threshold. The threshold amounts are defined in the *Thresholds Absolute* group. This means that the severity will be defined by its pure time cost. This means that all the includes in the codebase can potentially be in the same level. 
 

@@ -66,33 +66,37 @@ Because Clang works with files generated in the filesystem. We can also, only wi
 
 ## Data Extractor Options
 
-| Executable Flag           | Arguments and description                                                             | Mandatory |
-|---------------------------|---------------------------------------------------------------------------------------|-----------|
-| `-clang` or `-msvc`       | Sets the system to use the Clang (.json traces) or MSVC (.etl traces) importer        | Yes       |
-| `-start`, `-stop`, `-cancel` or `-extract` | Execution command that will be performed                             | No        |
-|                           | **start**  : Starts a recording session                                               |           |
-|                           | **stop**   : Stops a recording session and generates an output file                   |           |
-|                           | **cancel** : Cancels a recording session                                              |           |
-|                           | **extract**: Generates a Score file from a compiler trace log (**default**)           |           |
-| `-input` (`-i`)           | `Path to Input File`                                                                  | Yes (Clang) No (MSVC)|
-|                           | The path to the input folder to parse for -ftime-trace data or .etl file              |           |
-| `-output` (`-o`)          | `Output file` (**compileData.scor by default**)                                       | No        |
-|                           | The output file full path for the results                                             |           |
-| `-detail` (`-d`)          | `Level` (**3 by default**)                                                            | No        |
-|                           | The exported detail level for the overview and globals tables.                        |           |
-|                           | Details table below. Useful to reduce the *.scor* file size on big projects           |           |
-| `-timelinedetail` (`-td`) | `Level` (**3 by default**)                                                            | No        |
-|                           | The exported detail level for the timeline nodes                                      |           |
-|                           | Details table below. Useful to reduce the *.scor.txxxx* file sizes or improve packing |           |
-| `-notimeline` (`-nt`)     | No timeline files will be generated                                                   | No        |
-| `-timelinepack` (`-tp`)   | `Number`                                                                              | No        |
-|                           | The number of timelines packed in the same file (**100** by default)                  |           |
-| `-noincluders` (`-ni`)    | No includers file will be generated                                                   | No        |
-| `-verbosity` (`-v`)       | `Level`                                                                               | No        |
-|                           | Sets the verbosity level:                                                             |           |
-|                           | 0 : Silent                                                                            |           |
-|                           | 1 : Progress (**default**)                                                            |           |
-|                           | 2 : Full                                                                              |           |
+| Executable Flag              | Arguments and description                                                             | Mandatory |
+|------------------------------|---------------------------------------------------------------------------------------|-----------|
+| `-help` (`-h`)               | Displays all the command line options available                                       | No        |
+| `-version` (`-ve`)           | Displays the data version the binary will produce                                     | No        |
+| `-clang` or `-msvc`          | Sets the system to use the Clang (.json traces) or MSVC (.etl traces) importer        | Yes       |
+| `-start`, `-stop`, `-cancel`, `-extract` or `-clean` | Execution command that will be performed                      | No        |
+|                              | **start**  : Starts a recording session                                               |           |
+|                              | **stop**   : Stops a recording session and generates an output file                   |           |
+|                              | **cancel** : Cancels a recording session                                              |           |
+|                              | **extract**: Generates a Score file from a compiler trace log (**default**)           |           |
+|                              | **clean**: Deletes the clang trace json files in the given folder (**Clang Only**)    |           |
+| `-input` (`-i`)              | `Path to Input File`                                                                  | Yes (Clang) No (MSVC)|
+|                              | The path to the input folder to parse for -ftime-trace data or .etl file              |           |
+| `-output` (`-o`)             | `Output file` (**compileData.scor by default**)                                       | No        |
+|                              | The output file full path for the results                                             |           |
+| `-detail` (`-d`)             | `Level` (**3 by default**)                                                            | No        |
+|                              | The exported detail level for the overview and globals tables.                        |           |
+|                              | Details table below. Useful to reduce the *.scor* file size on big projects           |           |
+| `-timelinedetail` (`-td`)    | `Level` (**3 by default**)                                                            | No        |
+|                              | The exported detail level for the timeline nodes                                      |           |
+|                              | Details table below. Useful to reduce the *.scor.txxxx* file sizes or improve packing |           |
+| `-notimeline` (`-nt`)        | No timeline files will be generated                                                   | No        |
+| `-timelinepack` (`-tp`)      | `Number`                                                                              | No        |
+|                              | The number of timelines packed in the same file (**100** by default)                  |           |
+| `-noincluders` (`-ni`)       | No includers file will be generated                                                   | No        |
+| `-keepTemplateArgs` (`-kta`) | Template argments will be kept and each instance will have its own entry              | No        |
+| `-verbosity` (`-v`)          | `Level`                                                                               | No        |
+|                              | Sets the verbosity level:                                                             |           |
+|                              | 0 : Silent                                                                            |           |
+|                              | 1 : Progress (**default**)                                                            |           |
+|                              | 2 : Full                                                                              |           |
 
 ### Detail level table
 

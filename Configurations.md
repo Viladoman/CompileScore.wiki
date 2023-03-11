@@ -32,6 +32,7 @@ When the generator is triggered it will execute a full [Score Generation]. Pleas
 | Timeline Detail   | The level of detail captured for the timeline flame graphs. [Details Chart](https://github.com/Viladoman/CompileScore/wiki/Score-Generation#detail-level-table) | No|
 | Timeline Packing  | How many timelines will be packed inside the same file. If `0`, no timelines will be exported.     | No     |
 | Extract Includers | If true it will generate the .incl file which contains the relationships about includers           | No     |
+| Collapse Template Arguments | If true it will collapse all template arguments and aggregate all instances together       | No     |
 | Clang Traces Path | **(Clang Only)** The path to the folder where the *.json* traces from `-ftime-trace`.              | Yes    |
 
 ### Macros

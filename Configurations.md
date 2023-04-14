@@ -2,7 +2,7 @@ This is the help section to setup the Extension options.
 
 Because each solution might need different extra parameters and different needs, this solution specific options are stored in a file called *CompileScoreSettings.json* next to the solution file.
 
-The options page can be opened from the **Extensions/Compile Score/Options** tab. 
+The options page can be opened from the **Extensions/Compile Score/Solution Configuration** tab. 
 
 ![Extensions](https://github.com/Viladoman/CompileScore/wiki/data/OptionsCommand.png)
 

@@ -43,9 +43,11 @@ All includes are sorted by the attribute selected as *Severity Criteria* ( Max, 
 
 ## Changing Colors
 
-There is a display item tag for each severity level. The tags can customized at '_Tools/Options_' -> '_Environment/Fonts and Colors_' -> CompileScore Severity 1..5
+Each severity level has its own color. In '_Tools/Options_' -> 'Compile Score' -> 'Theme' the colors can be changed via a predefined theme or by each independent color. 
 
-![image](https://user-images.githubusercontent.com/8118743/171101818-022308ef-3d5e-4f9b-a618-bdbe5971d727.png)
+![image](https://user-images.githubusercontent.com/8118743/233910478-875fd33a-9799-4d21-b30a-e80a764a4c16.png)
+
+
 
 
 
